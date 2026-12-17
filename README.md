@@ -7,9 +7,9 @@
 
 <img src="./profile/cards/stack-dark.svg" alt="My stack: AWS, Terraform, Vault, SentinelOne, OpenSearch, Grafana, PagerDuty, ISO 27001, Python, Ansible, Docker, Kubernetes, Red Hat, Linux, GH Actions, Fortinet" width="100%">
 
-<img src="./profile/cards/stats-dark.svg" alt="GitHub stats: 37 commits, 1 pull requests, 0 issues, 0 stars, 4 repos" width="49%"> <img src="./profile/cards/languages-dark.svg" alt="Top languages: TypeScript, JavaScript, Shell, CSS, HTML" width="49%">
+<img src="./profile/cards/stats-dark.svg" alt="GitHub stats: 38 commits, 1 pull requests, 0 issues, 0 stars, 5 repos" width="49%"> <img src="./profile/cards/languages-dark.svg" alt="Top languages: JavaScript, TypeScript, Shell, CSS, HTML" width="49%">
 
-<img src="./profile/cards/streak-dark.svg" alt="Contribution graph: 38 contributions in the last year" width="100%">
+<img src="./profile/cards/streak-dark.svg" alt="Contribution graph: 40 contributions in the last year" width="100%">
 
 <img src="./profile/cards/projects-dark.svg" alt="Projects" width="100%">
 
