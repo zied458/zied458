@@ -17,6 +17,16 @@
     { "message": "built a Fortinet SD-WAN + Azure hybrid network", "date": "2024" },
     { "message": "started engineering in systems & network security", "date": "2021" }
   ],
+  "languages": {
+    "source": "manual",
+    "label": "what I code in",
+    "items": [
+      { "name": "Terraform", "weight": 40 },
+      { "name": "Python", "weight": 30 },
+      { "name": "Bash", "weight": 15 },
+      { "name": "YAML", "weight": 15 }
+    ]
+  },
   "stack": [
     { "name": "AWS", "icon": "line-cloud" },
     { "name": "Terraform", "icon": "terraform" },

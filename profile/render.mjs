@@ -19,6 +19,14 @@ const photo = await photoGrid(path.join(DIR, cfg.photo?.file ?? 'avatar.jpg'), c
 if (data.sample) console.log('No fetched data: cards use sample numbers (marked "Sample data").');
 if (photo.placeholder) console.log(`No photo at profile/${cfg.photo?.file ?? 'avatar.jpg'}: using a placeholder silhouette.`);
 
+// "languages": { "source": "manual", "items": [...] } in config.json replaces the
+// measured GitHub languages with your own list (weights become percentages).
+const manual = cfg.languages?.source === 'manual' && cfg.languages.items?.length;
+const langData = manual
+  ? { ...data, sample: false, languages: cfg.languages.items.map((l) => ({ name: l.name, size: l.weight })) }
+  : data;
+const langLabel = manual ? cfg.languages.label ?? 'my main languages' : '1 square = 1%';
+
 // Each entry: file name -> function(theme) returning a Card.
 const linkKinds = Object.entries(cfg.links ?? {}).filter(([, v]) => v);
 const defs = [
@@ -26,7 +34,7 @@ const defs = [
   ['about', (t) => cards.about(t, cfg)],
   ['stack', (t) => cards.stack(t, cfg)],
   ['stats', (t) => cards.stats(t, data)],
-  ['languages', (t) => cards.languages(t, data)],
+  ['languages', (t) => cards.languages(t, langData, langLabel)],
   ['streak', (t) => cards.streak(t, data)],
   ['projects', (t) => cards.projectsHeading(t, cfg)],
   ...cfg.projects.slice(0, 4).map((p, i) => [`project-${i + 1}`, (t) => cards.project(t, p, i)]),
@@ -72,7 +80,7 @@ const readme = [
   ``,
   pic('stack', `My stack: ${cfg.stack.map((t) => (typeof t === 'string' ? t : t.name)).join(', ')}`, '100%'),
   ``,
-  `${pic('stats', `GitHub stats: ${data.totals.commits} commits, ${data.totals.prs} pull requests, ${data.totals.issues} issues, ${data.totals.stars} stars, ${data.totals.repos} repos`, '49%')} ${pic('languages', `Top languages: ${data.languages.slice(0, 5).map((l) => l.name).join(', ')}`, '49%')}`,
+  `${pic('stats', `GitHub stats: ${data.totals.commits} commits, ${data.totals.prs} pull requests, ${data.totals.issues} issues, ${data.totals.stars} stars, ${data.totals.repos} repos`, '49%')} ${pic('languages', `${manual ? 'Main languages' : 'Top languages'}: ${langData.languages.slice(0, 5).map((l) => l.name).join(', ')}`, '49%')}`,
   ``,
   pic('streak', `Contribution graph: ${data.calendar.total} contributions in the last year`, '100%'),
   ``,

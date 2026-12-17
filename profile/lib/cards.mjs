@@ -187,8 +187,8 @@ export function stats(theme, data) {
 }
 
 // ---------- 5. Languages ----------
-export function languages(theme, data) {
-  const c = new Card({ w: HALF, h: 420, theme, title: 'languages', label: '1 square = 1%' });
+export function languages(theme, data, label = '1 square = 1%') {
+  const c = new Card({ w: HALF, h: 420, theme, title: 'languages', label });
   c.frame({ sample: data.sample });
   const langs = [...data.languages].sort((a, b) => b.size - a.size);
   const total = langs.reduce((s, l) => s + l.size, 0);
