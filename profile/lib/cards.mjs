@@ -16,33 +16,46 @@ export function header(theme, cfg, photo) {
   const c = new Card({ w: FULL, h: 420, theme, label: `github.com/${cfg.username}` });
   c.frame();
 
-  // Photo as a 40x40 grid of squares, building diagonally from the top left.
-  const cell = 8.5;
-  const s = 7;
-  const x0 = 44;
-  const y0 = 40;
   const dark = theme.name === 'dark';
-  photo.grid.forEach((v, k) => {
-    const x = k % GRID;
-    const y = Math.floor(k / GRID);
-    const fill = v == null ? theme.empty : theme.shades7[Math.round((dark ? v : 1 - v) * 6)];
-    c.add(sq(x0 + x * cell, y0 + y * cell, s, fill, c.anim('pop', 0.1 + (x + y) * 0.025)));
-  });
-  if (photo.placeholder) {
-    c.add(c.text(x0 + (GRID * cell) / 2, 404, 'add profile/avatar.jpg', { size: 13, fill: 'sub', anchor: 'middle' }));
+  if (photo) {
+    // Photo as a 40x40 grid of squares, building diagonally from the top left.
+    const cell = 8.5;
+    const s = 7;
+    const x0 = 44;
+    const y0 = 40;
+    photo.grid.forEach((v, k) => {
+      const x = k % GRID;
+      const y = Math.floor(k / GRID);
+      const fill = v == null ? theme.empty : theme.shades7[Math.round((dark ? v : 1 - v) * 6)];
+      c.add(sq(x0 + x * cell, y0 + y * cell, s, fill, c.anim('pop', 0.1 + (x + y) * 0.025)));
+    });
+    if (photo.placeholder) {
+      c.add(c.text(x0 + (GRID * cell) / 2, 404, 'add profile/avatar.jpg', { size: 13, fill: 'sub', anchor: 'middle' }));
+    }
   }
 
-  // Name on a contribution graph.
+  // Name on a contribution graph. With a photo it sits on the right;
+  // without one the graph spans the whole card and everything is centred.
   const name = [...cfg.headerName].slice(0, 8).join('');
   const pix = pixelText(name);
-  const cols = pix.cols + 2;
   const rows = 9;
-  const gx = 436;
-  const cellN = Math.min(18, (FULL - 40 - gx) / cols);
+  let cols, gx, cellN, gy, offX;
+  if (photo) {
+    cols = pix.cols + 2;
+    gx = 436;
+    cellN = Math.min(18, (FULL - 40 - gx) / cols);
+    gy = 64;
+    offX = 1;
+  } else {
+    cellN = Math.min(24, (FULL - 80) / (pix.cols + 2));
+    cols = Math.floor((FULL - 80) / cellN);
+    gx = (FULL - cols * cellN) / 2;
+    gy = 64;
+    offX = Math.floor((cols - pix.cols) / 2);
+  }
   const sN = cellN * 0.8;
-  const gy = 64;
   const rand = rng('header:' + cfg.username + name);
-  const lit = new Set(pix.on.map(([x, y]) => `${x + 1},${y + 1}`));
+  const lit = new Set(pix.on.map(([x, y]) => `${x + offX},${y + 1}`));
   const nameRects = [];
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
@@ -74,15 +87,30 @@ export function header(theme, cfg, photo) {
 
   // Role and location.
   let ty = gy + rows * cellN + 52;
-  for (const line of wrap(cfg.role, 22, FULL - 40 - gx, 2)) {
-    c.add(c.text(gx, ty, line, { size: 22, weight: 700, cls: c.anim('rise', 3.4) }));
-    ty += 32;
+  const roleStart = photo ? 3.4 : 4.2;
+  if (photo) {
+    for (const line of wrap(cfg.role, 22, FULL - 40 - gx, 2)) {
+      c.add(c.text(gx, ty, line, { size: 22, weight: 700, cls: c.anim('rise', roleStart) }));
+      ty += 32;
+    }
+    c.add(
+      `<g class="${c.anim('rise', roleStart + 0.3)}">${sq(gx, ty - 2, 13, theme.accent)}`,
+      c.text(gx + 24, ty + 10, cfg.location, { size: 18, fill: 'sub' }),
+      '</g>',
+    );
+  } else {
+    for (const line of wrap(cfg.role, 24, FULL - 120, 2)) {
+      c.add(c.text(FULL / 2, ty, line, { size: 24, weight: 700, anchor: 'middle', cls: c.anim('rise', roleStart) }));
+      ty += 34;
+    }
+    const lw = 24 + textWidth(cfg.location, 18);
+    const lx = (FULL - lw) / 2;
+    c.add(
+      `<g class="${c.anim('rise', roleStart + 0.3)}">${sq(lx, ty - 2, 13, theme.accent)}`,
+      c.text(lx + 24, ty + 10, cfg.location, { size: 18, fill: 'sub' }),
+      '</g>',
+    );
   }
-  c.add(
-    `<g class="${c.anim('rise', 3.7)}">${sq(gx, ty - 2, 13, theme.accent)}`,
-    c.text(gx + 24, ty + 10, cfg.location, { size: 18, fill: 'sub' }),
-    '</g>',
-  );
   return c;
 }
 

@@ -4,10 +4,7 @@
   "role": "Cloud Security Engineer · Blue Team · GRC (ISO 27001 / HDS)",
   "location": "Tunis, Tunisia",
   "theme": "dark",
-  "photo": {
-    "file": "avatar.jpg",
-    "crop": null
-  },
+  "photo": false,
   "about": [
     { "message": "leading Cloud & Cybersecurity at Maaarpay", "date": "now" },
     { "message": "running an in-house SOC on OpenSearch + SentinelOne EDR", "date": "2026" },

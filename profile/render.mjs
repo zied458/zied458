@@ -14,10 +14,11 @@ const OUT = path.join(DIR, 'cards');
 
 const cfg = JSON.parse(await readFile(path.join(DIR, 'config.json'), 'utf8'));
 const data = loadData(path.join(DIR, 'data', 'github.json'), cfg.username);
-const photo = await photoGrid(path.join(DIR, cfg.photo?.file ?? 'avatar.jpg'), cfg.photo?.crop ?? null);
+// "photo": false in config.json removes the photo from the header.
+const photo = cfg.photo === false ? null : await photoGrid(path.join(DIR, cfg.photo?.file ?? 'avatar.jpg'), cfg.photo?.crop ?? null);
 
 if (data.sample) console.log('No fetched data: cards use sample numbers (marked "Sample data").');
-if (photo.placeholder) console.log(`No photo at profile/${cfg.photo?.file ?? 'avatar.jpg'}: using a placeholder silhouette.`);
+if (photo?.placeholder) console.log(`No photo at profile/${cfg.photo?.file ?? 'avatar.jpg'}: using a placeholder silhouette.`);
 
 // "languages": { "source": "manual", "items": [...] } in config.json replaces the
 // measured GitHub languages with your own list (weights become percentages).
