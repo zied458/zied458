@@ -1,7 +1,7 @@
 {
   "username": "zied458",
   "headerName": "ZIED",
-  "role": "Cloud Security Engineer · Blue Team · GRC (ISO 27001 / HDS)",
+  "role": "Cloud & Cybersecurity Engineer · AWS · GCP · Azure",
   "location": "Tunis, Tunisia",
   "theme": "dark",
   "photo": false,
@@ -26,6 +26,8 @@
   },
   "stack": [
     { "name": "AWS", "icon": "line-cloud" },
+    { "name": "Google Cloud", "icon": "googlecloud" },
+    { "name": "Azure", "icon": "line-azure" },
     { "name": "Terraform", "icon": "terraform" },
     { "name": "Vault", "icon": "vault" },
     { "name": "SentinelOne", "icon": "line-shield" },

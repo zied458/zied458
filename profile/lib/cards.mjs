@@ -157,7 +157,7 @@ export function about(theme, cfg) {
 
 // ---------- 3. Stack ----------
 export function stack(theme, cfg) {
-  const tools = cfg.stack.slice(0, 16);
+  const tools = cfg.stack.slice(0, 24);
   const perRow = 8;
   const gap = 16;
   const tile = (FULL - 80 - (perRow - 1) * gap) / perRow;
@@ -166,8 +166,12 @@ export function stack(theme, cfg) {
   c.frame();
   tools.forEach((tool, i) => {
     const t = typeof tool === 'string' ? { name: tool } : tool;
-    const x = 40 + (i % perRow) * (tile + gap);
-    const y = 86 + Math.floor(i / perRow) * (tile + gap);
+    const row = Math.floor(i / perRow);
+    // Centre a last row that isn't full.
+    const inRow = Math.min(perRow, tools.length - row * perRow);
+    const shift = ((perRow - inRow) * (tile + gap)) / 2;
+    const x = 40 + shift + (i % perRow) * (tile + gap);
+    const y = 86 + row * (tile + gap);
     const lbl = truncate(t.name, 15, tile - 16);
     c.add(
       `<g class="${c.anim('flip', 0.3 + i * 0.12)}">`,
