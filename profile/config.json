@@ -4,6 +4,10 @@
   "role": "Cloud & Cybersecurity Engineer · AWS · GCP · Azure",
   "location": "Tunis, Tunisia",
   "theme": "dark",
+  "animation": {
+    "loopSeconds": 24,
+    "slowdown": 1.6
+  },
   "photo": false,
   "about": [
     { "message": "leading Cloud & Cybersecurity at Maaarpay", "date": "now" },

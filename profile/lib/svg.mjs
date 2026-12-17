@@ -110,6 +110,14 @@ const KINDS = {
   draw: { hid: 'stroke-dashoffset:1', show: 'stroke-dashoffset:0', dur: 0.8 },
 };
 
+// Animation speed: loop = seconds per build/hold/clear cycle,
+// slow = multiplier on every build-up time (bigger = slower build).
+const TIMING = { loop: 12, slow: 1 };
+export function setTiming({ loopSeconds, slowdown } = {}) {
+  if (loopSeconds > 0) TIMING.loop = loopSeconds;
+  if (slowdown > 0) TIMING.slow = slowdown;
+}
+
 const pct = (t, T) => `${Math.round(Math.min(Math.max(t / T, 0), 1) * 10000) / 100}%`;
 
 // ---------- font ----------
@@ -135,7 +143,7 @@ async function fontFace(weight, chars) {
 
 // ---------- Card ----------
 export class Card {
-  constructor({ w, h, theme, T = 12, title = '', label = '' }) {
+  constructor({ w, h, theme, T = TIMING.loop, title = '', label = '' }) {
     Object.assign(this, { w, h, theme, T, title, label });
     this.parts = [];
     this.chars = { 400: new Set(), 700: new Set() };
@@ -158,8 +166,10 @@ export class Card {
   anim(kind, start, opts = {}) {
     const k = KINDS[kind];
     const T = this.T;
-    const s = Math.round(start * 20) / 20;
-    const dur = opts.dur ?? k.dur;
+    const slow = TIMING.slow;
+    const s = Math.round(start * slow * 20) / 20;
+    const dur = (opts.dur ?? k.dur) * slow;
+    if (opts.until) opts = { ...opts, until: opts.until * slow };
     const key = [kind, s, dur, opts.until ?? '', opts.steps ?? '', opts.clear ?? ''].join('|');
     if (!this.kf.has(key)) {
       const name = 'k' + this.kf.size.toString(36);

@@ -3,7 +3,7 @@
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { THEMES } from './lib/svg.mjs';
+import { THEMES, setTiming } from './lib/svg.mjs';
 import { loadData } from './lib/data.mjs';
 import { photoGrid } from './lib/photo.mjs';
 import * as cards from './lib/cards.mjs';
@@ -13,6 +13,7 @@ const ROOT = path.resolve(DIR, '..');
 const OUT = path.join(DIR, 'cards');
 
 const cfg = JSON.parse(await readFile(path.join(DIR, 'config.json'), 'utf8'));
+setTiming(cfg.animation);
 const data = loadData(path.join(DIR, 'data', 'github.json'), cfg.username);
 // "photo": false in config.json removes the photo from the header.
 const photo = cfg.photo === false ? null : await photoGrid(path.join(DIR, cfg.photo?.file ?? 'avatar.jpg'), cfg.photo?.crop ?? null);
