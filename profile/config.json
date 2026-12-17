@@ -1,0 +1,74 @@
+{
+  "username": "zied458",
+  "headerName": "ZIED",
+  "role": "Cloud Security Engineer · Blue Team · GRC (ISO 27001 / HDS)",
+  "location": "Tunis, Tunisia",
+  "theme": "dark",
+  "photo": {
+    "file": "avatar.jpg",
+    "crop": null
+  },
+  "about": [
+    { "message": "leading Cloud & Cybersecurity at Maaarpay", "date": "now" },
+    { "message": "running an in-house SOC on OpenSearch + SentinelOne EDR", "date": "2026" },
+    { "message": "securing AI usage: data leaks, prompt injection", "date": "2026" },
+    { "message": "teaching AWS certification courses at TEK-UP", "date": "2025" },
+    { "message": "13 certs so far: AWS x4, Red Hat x5, Terraform, eJPT", "date": "to date" },
+    { "message": "built a Fortinet SD-WAN + Azure hybrid network", "date": "2024" },
+    { "message": "started engineering in systems & network security", "date": "2021" }
+  ],
+  "stack": [
+    { "name": "AWS", "icon": "line-cloud" },
+    { "name": "Terraform", "icon": "terraform" },
+    { "name": "Vault", "icon": "vault" },
+    { "name": "SentinelOne", "icon": "line-shield" },
+    { "name": "OpenSearch", "icon": "opensearch" },
+    { "name": "Grafana", "icon": "grafana" },
+    { "name": "PagerDuty", "icon": "pagerduty" },
+    { "name": "ISO 27001", "icon": "line-badge" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Ansible", "icon": "ansible" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Kubernetes", "icon": "kubernetes" },
+    { "name": "Red Hat", "icon": "redhat" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "GH Actions", "icon": "githubactions" },
+    { "name": "Fortinet", "icon": "fortinet" }
+  ],
+  "projects": [
+    {
+      "name": "CloudSentinel",
+      "url": "https://github.com/zied458",
+      "description": "Multi-account AWS security baseline in Terraform, with auto-remediation of GuardDuty, Security Hub and Config findings.",
+      "language": "Python",
+      "tags": ["terraform", "aws", "lambda"]
+    },
+    {
+      "name": "SecureHeaders-Checker",
+      "url": "https://github.com/zied458/SecureHeaders-Checker",
+      "description": "Browser extension that audits a site's security headers (CSP, HSTS, COOP...) and grades each one Pass/Warn/Fail with fixes.",
+      "language": "JavaScript",
+      "tags": ["appsec", "extension"]
+    },
+    {
+      "name": "Privacy-Shield-Pro",
+      "url": "https://github.com/zied458/Privacy-Shield-Pro",
+      "description": "Blocks trackers in real time, grades each site's privacy and shows daily and monthly stats from the toolbar.",
+      "language": "JavaScript",
+      "tags": ["privacy", "extension"]
+    },
+    {
+      "name": "SDWAN-FORTINET-Project",
+      "url": "https://github.com/zied458/SDWAN-FORTINET-Project",
+      "description": "Secure SD-WAN with Fortinet firewalls, Cisco routers and Azure integration, built and tested during my internship.",
+      "language": "Networking",
+      "tags": ["sd-wan", "azure"]
+    }
+  ],
+  "links": {
+    "github": "https://github.com/zied458",
+    "linkedin": "https://www.linkedin.com/in/zied-fazai/",
+    "credly": "https://www.credly.com/users/zied-fazai",
+    "email": "fazaizied5@gmail.com"
+  }
+}
